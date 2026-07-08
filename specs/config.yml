@@ -1,0 +1,38 @@
+provider:
+  name: certcheck
+
+data_sources:
+  app_group:
+    read:
+      path: /apps/certcheck.eda.nokia.com
+      method: GET
+
+  certificate_check:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+      method: GET
+
+  certificate_check_list:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks
+      method: GET
+
+  resource_list:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1
+      method: GET
+
+resources:
+  certificate_check:
+    create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks
+      method: POST
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+      method: GET
+    update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+      method: PUT
+    delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+      method: DELETE

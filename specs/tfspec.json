@@ -1,0 +1,1681 @@
+{
+    "datasources": [
+        {
+            "name": "app_group",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "preferred_version",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "group_version",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "version",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "versions",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "group_version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "certificate_check",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "name of the CertificateCheck"
+                        }
+                    },
+                    {
+                        "name": "hash",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "resource content will be returned as it was at the time of this git hash"
+                        }
+                    },
+                    {
+                        "name": "namespace",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "the namespace scope in which to operate"
+                        }
+                    },
+                    {
+                        "name": "alarms",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "critical",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "major",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "minor",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "warning",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "deviations",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "int64": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "metadata",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "annotations",
+                                    "map": {
+                                        "computed_optional_required": "computed",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "labels",
+                                    "map": {
+                                        "computed_optional_required": "computed",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "name",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                },
+                                {
+                                    "name": "namespace",
+                                    "string": {
+                                        "computed_optional_required": "computed"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spec",
+                        "single_nested": {
+                            "computed_optional_required": "optional",
+                            "attributes": [
+                                {
+                                    "name": "address",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "list of addresses to check"
+                                    }
+                                },
+                                {
+                                    "name": "interval",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Interval specifies the check interval"
+                                    }
+                                },
+                                {
+                                    "name": "pod_selector",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "match_expressions",
+                                                "list_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "nested_object": {
+                                                        "attributes": [
+                                                            {
+                                                                "name": "key",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "key is the label key that the selector applies to."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "operator",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "values",
+                                                                "list": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                }
+                                            },
+                                            {
+                                                "name": "match_labels",
+                                                "map": {
+                                                    "computed_optional_required": "optional",
+                                                    "element_type": {
+                                                        "string": {}
+                                                    },
+                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                }
+                                            }
+                                        ],
+                                        "description": "PodSelector defines a selector for the target Pods to check."
+                                    }
+                                },
+                                {
+                                    "name": "service",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "Service defines the name of the Kubernetes Service to check."
+                                    }
+                                },
+                                {
+                                    "name": "service_selector",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "match_expressions_1",
+                                                "list_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "nested_object": {
+                                                        "attributes": [
+                                                            {
+                                                                "name": "key",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "key is the label key that the selector applies to."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "operator",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "values",
+                                                                "list": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                }
+                                            },
+                                            {
+                                                "name": "match_labels",
+                                                "map": {
+                                                    "computed_optional_required": "optional",
+                                                    "element_type": {
+                                                        "string": {}
+                                                    },
+                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                }
+                                            }
+                                        ],
+                                        "description": "ServiceSelector defines a label selector for dynamically selecting the service"
+                                    }
+                                },
+                                {
+                                    "name": "target_node",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "list of Targetnodes to check"
+                                    }
+                                },
+                                {
+                                    "name": "target_node_selector",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "match_expressions_2",
+                                                "list_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "nested_object": {
+                                                        "attributes": [
+                                                            {
+                                                                "name": "key",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "key is the label key that the selector applies to."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "operator",
+                                                                "string": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "values",
+                                                                "list": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                }
+                                            },
+                                            {
+                                                "name": "match_labels",
+                                                "map": {
+                                                    "computed_optional_required": "optional",
+                                                    "element_type": {
+                                                        "string": {}
+                                                    },
+                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                }
+                                            }
+                                        ],
+                                        "description": "TargetNodeSelector defines a label selector for dynamically selecting targetNodes"
+                                    }
+                                },
+                                {
+                                    "name": "thresholds",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "critical",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Critical threshold in percentage"
+                                                }
+                                            },
+                                            {
+                                                "name": "major",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Major threshold in percentage"
+                                                }
+                                            },
+                                            {
+                                                "name": "minor",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Minor threshold in percentage"
+                                                }
+                                            },
+                                            {
+                                                "name": "warning",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Warning threshold in percentage"
+                                                }
+                                            }
+                                        ],
+                                        "description": "Thresholds defines the certificate validity thresholds for raising alarms"
+                                    }
+                                },
+                                {
+                                    "name": "timeout",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "Timeout specifies the tls timeout"
+                                    }
+                                },
+                                {
+                                    "name": "trust_bundle",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing\ncertificate authorities to be used to verify the returned certificates."
+                                    }
+                                }
+                            ],
+                            "description": "CertificateCheckSpec defines the desired state of CertificateCheck"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "single_nested": {
+                            "computed_optional_required": "computed",
+                            "attributes": [
+                                {
+                                    "name": "endpoint_statuses",
+                                    "list_nested": {
+                                        "computed_optional_required": "computed",
+                                        "nested_object": {
+                                            "attributes": [
+                                                {
+                                                    "name": "address",
+                                                    "string": {
+                                                        "computed_optional_required": "computed",
+                                                        "description": "Address is the address of the endpoint (service or pod)"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "error",
+                                                    "string": {
+                                                        "computed_optional_required": "computed",
+                                                        "description": "Error provides any error message that occurred during the check"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "expiry_date",
+                                                    "string": {
+                                                        "computed_optional_required": "computed",
+                                                        "description": "ExpiryDate is the expiration date of the certificate"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "issue_date",
+                                                    "string": {
+                                                        "computed_optional_required": "computed",
+                                                        "description": "IssueDate is the date when certificate was issued"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "pod_name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "service_name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "target_node_name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "valid",
+                                                    "bool": {
+                                                        "computed_optional_required": "computed",
+                                                        "description": "Valid indicates whether the certificate is valid or not"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "description": "EndpointStatuses contains the certificate statuses for each target endpoint"
+                                    }
+                                },
+                                {
+                                    "name": "last_checked",
+                                    "string": {
+                                        "computed_optional_required": "computed",
+                                        "description": "LastChecked indicates the last time the certificate was checked"
+                                    }
+                                }
+                            ],
+                            "description": "CertificateCheckStatus defines the observed state of CertificateCheck"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "certificate_check_list",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "fields",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "a comma-separated list of resource fields to fetch/return.  If unspecified, all fields are fetched.  If empty, only key-fields are fetched."
+                        }
+                    },
+                    {
+                        "name": "filter",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "an EQL \"where\" expression that will be used to filter the set of resources returned."
+                        }
+                    },
+                    {
+                        "name": "label_selector",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "A label selector string to filter the results based on resource labels. If specified multiple times, the union of resources which satisfy a label-selector will be returned."
+                        }
+                    },
+                    {
+                        "name": "labelselector",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "Deprecated: a label selector string to filter the results based on CR labels"
+                        }
+                    },
+                    {
+                        "name": "namespace",
+                        "string": {
+                            "computed_optional_required": "required",
+                            "description": "the namespace scope in which to operate"
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "items",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "alarms",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "critical",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "major",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "minor",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "warning",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "api_version",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "deviations",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "count",
+                                                    "int64": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "kind",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "annotations",
+                                                    "map": {
+                                                        "computed_optional_required": "computed",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "name": "labels",
+                                                    "map": {
+                                                        "computed_optional_required": "computed",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "name": "name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "namespace",
+                                                    "string": {
+                                                        "computed_optional_required": "computed"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "spec",
+                                        "single_nested": {
+                                            "computed_optional_required": "optional",
+                                            "attributes": [
+                                                {
+                                                    "name": "address",
+                                                    "list": {
+                                                        "computed_optional_required": "optional",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        },
+                                                        "description": "list of addresses to check"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "interval",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Interval specifies the check interval"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "pod_selector",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "match_expressions",
+                                                                "list_nested": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "nested_object": {
+                                                                        "attributes": [
+                                                                            {
+                                                                                "name": "key",
+                                                                                "string": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "description": "key is the label key that the selector applies to."
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "operator",
+                                                                                "string": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "values",
+                                                                                "list": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "element_type": {
+                                                                                        "string": {}
+                                                                                    },
+                                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "match_labels",
+                                                                "map": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "PodSelector defines a selector for the target Pods to check."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "service",
+                                                    "list": {
+                                                        "computed_optional_required": "optional",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        },
+                                                        "description": "Service defines the name of the Kubernetes Service to check."
+                                                    }
+                                                },
+                                                {
+                                                    "name": "service_selector",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "match_expressions_1",
+                                                                "list_nested": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "nested_object": {
+                                                                        "attributes": [
+                                                                            {
+                                                                                "name": "key",
+                                                                                "string": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "description": "key is the label key that the selector applies to."
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "operator",
+                                                                                "string": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "values",
+                                                                                "list": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "element_type": {
+                                                                                        "string": {}
+                                                                                    },
+                                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "match_labels",
+                                                                "map": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "ServiceSelector defines a label selector for dynamically selecting the service"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "target_node",
+                                                    "list": {
+                                                        "computed_optional_required": "optional",
+                                                        "element_type": {
+                                                            "string": {}
+                                                        },
+                                                        "description": "list of Targetnodes to check"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "target_node_selector",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "match_expressions_2",
+                                                                "list_nested": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "nested_object": {
+                                                                        "attributes": [
+                                                                            {
+                                                                                "name": "key",
+                                                                                "string": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "description": "key is the label key that the selector applies to."
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "operator",
+                                                                                "string": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "values",
+                                                                                "list": {
+                                                                                    "computed_optional_required": "optional",
+                                                                                    "element_type": {
+                                                                                        "string": {}
+                                                                                    },
+                                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "match_labels",
+                                                                "map": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "TargetNodeSelector defines a label selector for dynamically selecting targetNodes"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "thresholds",
+                                                    "single_nested": {
+                                                        "computed_optional_required": "optional",
+                                                        "attributes": [
+                                                            {
+                                                                "name": "critical",
+                                                                "int64": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "Critical threshold in percentage"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "major",
+                                                                "int64": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "Major threshold in percentage"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "minor",
+                                                                "int64": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "Minor threshold in percentage"
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "warning",
+                                                                "int64": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "description": "Warning threshold in percentage"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "description": "Thresholds defines the certificate validity thresholds for raising alarms"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "timeout",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "Timeout specifies the tls timeout"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "trust_bundle",
+                                                    "string": {
+                                                        "computed_optional_required": "optional",
+                                                        "description": "TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing\ncertificate authorities to be used to verify the returned certificates."
+                                                    }
+                                                }
+                                            ],
+                                            "description": "CertificateCheckSpec defines the desired state of CertificateCheck"
+                                        }
+                                    },
+                                    {
+                                        "name": "status",
+                                        "single_nested": {
+                                            "computed_optional_required": "computed",
+                                            "attributes": [
+                                                {
+                                                    "name": "endpoint_statuses",
+                                                    "list_nested": {
+                                                        "computed_optional_required": "computed",
+                                                        "nested_object": {
+                                                            "attributes": [
+                                                                {
+                                                                    "name": "address",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed",
+                                                                        "description": "Address is the address of the endpoint (service or pod)"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "error",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed",
+                                                                        "description": "Error provides any error message that occurred during the check"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "expiry_date",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed",
+                                                                        "description": "ExpiryDate is the expiration date of the certificate"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "issue_date",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed",
+                                                                        "description": "IssueDate is the date when certificate was issued"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "pod_name",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "service_name",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "target_node_name",
+                                                                    "string": {
+                                                                        "computed_optional_required": "computed"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "name": "valid",
+                                                                    "bool": {
+                                                                        "computed_optional_required": "computed",
+                                                                        "description": "Valid indicates whether the certificate is valid or not"
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        "description": "EndpointStatuses contains the certificate statuses for each target endpoint"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "last_checked",
+                                                    "string": {
+                                                        "computed_optional_required": "computed",
+                                                        "description": "LastChecked indicates the last time the certificate was checked"
+                                                    }
+                                                }
+                                            ],
+                                            "description": "CertificateCheckStatus defines the observed state of CertificateCheck"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "name": "resource_list",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "group_version",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed"
+                        }
+                    },
+                    {
+                        "name": "resources",
+                        "list_nested": {
+                            "computed_optional_required": "computed",
+                            "nested_object": {
+                                "attributes": [
+                                    {
+                                        "name": "kind",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "name",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "namespaced",
+                                        "bool": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "read_only",
+                                        "bool": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "singular_name",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    },
+                                    {
+                                        "name": "ui_category",
+                                        "string": {
+                                            "computed_optional_required": "computed"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "provider": {
+        "name": "certcheck"
+    },
+    "resources": [
+        {
+            "name": "certificate_check",
+            "schema": {
+                "attributes": [
+                    {
+                        "name": "alarms",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "critical",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "major",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "minor",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                },
+                                {
+                                    "name": "warning",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "api_version",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "default": {
+                                "static": "certcheck.eda.nokia.com/v1alpha1"
+                            },
+                            "validators": [
+                                {
+                                    "custom": {
+                                        "imports": [
+                                            {
+                                                "path": "regexp"
+                                            },
+                                            {
+                                                "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                            }
+                                        ],
+                                        "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^certcheck\\\\.eda\\\\.nokia\\\\.com/v1alpha1$\"), \"\")"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "deviations",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "count",
+                                    "int64": {
+                                        "computed_optional_required": "computed_optional"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "default": {
+                                "static": "CertificateCheck"
+                            },
+                            "validators": [
+                                {
+                                    "custom": {
+                                        "imports": [
+                                            {
+                                                "path": "regexp"
+                                            },
+                                            {
+                                                "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                            }
+                                        ],
+                                        "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^CertificateCheck$\"), \"\")"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "metadata",
+                        "single_nested": {
+                            "computed_optional_required": "required",
+                            "attributes": [
+                                {
+                                    "name": "annotations",
+                                    "map": {
+                                        "computed_optional_required": "computed_optional",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "labels",
+                                    "map": {
+                                        "computed_optional_required": "computed_optional",
+                                        "element_type": {
+                                            "string": {}
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "name",
+                                    "string": {
+                                        "computed_optional_required": "required",
+                                        "validators": [
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.LengthAtMost(253)"
+                                                }
+                                            },
+                                            {
+                                                "custom": {
+                                                    "imports": [
+                                                        {
+                                                            "path": "regexp"
+                                                        },
+                                                        {
+                                                            "path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+                                                        }
+                                                    ],
+                                                    "schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$\"), \"\")"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "namespace",
+                                    "string": {
+                                        "computed_optional_required": "required"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spec",
+                        "single_nested": {
+                            "computed_optional_required": "required",
+                            "attributes": [
+                                {
+                                    "name": "address",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "list of addresses to check"
+                                    }
+                                },
+                                {
+                                    "name": "interval",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "5m"
+                                        },
+                                        "description": "Interval specifies the check interval"
+                                    }
+                                },
+                                {
+                                    "name": "pod_selector",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "match_expressions",
+                                                "list_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "nested_object": {
+                                                        "attributes": [
+                                                            {
+                                                                "name": "key",
+                                                                "string": {
+                                                                    "computed_optional_required": "required",
+                                                                    "description": "key is the label key that the selector applies to."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "operator",
+                                                                "string": {
+                                                                    "computed_optional_required": "required",
+                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "values",
+                                                                "list": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                }
+                                            },
+                                            {
+                                                "name": "match_labels",
+                                                "map": {
+                                                    "computed_optional_required": "optional",
+                                                    "element_type": {
+                                                        "string": {}
+                                                    },
+                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                }
+                                            }
+                                        ],
+                                        "description": "PodSelector defines a selector for the target Pods to check."
+                                    }
+                                },
+                                {
+                                    "name": "service",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "Service defines the name of the Kubernetes Service to check."
+                                    }
+                                },
+                                {
+                                    "name": "service_selector",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "match_expressions_1",
+                                                "list_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "nested_object": {
+                                                        "attributes": [
+                                                            {
+                                                                "name": "key",
+                                                                "string": {
+                                                                    "computed_optional_required": "required",
+                                                                    "description": "key is the label key that the selector applies to."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "operator",
+                                                                "string": {
+                                                                    "computed_optional_required": "required",
+                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "values",
+                                                                "list": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                }
+                                            },
+                                            {
+                                                "name": "match_labels",
+                                                "map": {
+                                                    "computed_optional_required": "optional",
+                                                    "element_type": {
+                                                        "string": {}
+                                                    },
+                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                }
+                                            }
+                                        ],
+                                        "description": "ServiceSelector defines a label selector for dynamically selecting the service"
+                                    }
+                                },
+                                {
+                                    "name": "target_node",
+                                    "list": {
+                                        "computed_optional_required": "optional",
+                                        "element_type": {
+                                            "string": {}
+                                        },
+                                        "description": "list of Targetnodes to check"
+                                    }
+                                },
+                                {
+                                    "name": "target_node_selector",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "match_expressions_2",
+                                                "list_nested": {
+                                                    "computed_optional_required": "optional",
+                                                    "nested_object": {
+                                                        "attributes": [
+                                                            {
+                                                                "name": "key",
+                                                                "string": {
+                                                                    "computed_optional_required": "required",
+                                                                    "description": "key is the label key that the selector applies to."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "operator",
+                                                                "string": {
+                                                                    "computed_optional_required": "required",
+                                                                    "description": "operator represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists and DoesNotExist."
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "values",
+                                                                "list": {
+                                                                    "computed_optional_required": "optional",
+                                                                    "element_type": {
+                                                                        "string": {}
+                                                                    },
+                                                                    "description": "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch."
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed."
+                                                }
+                                            },
+                                            {
+                                                "name": "match_labels",
+                                                "map": {
+                                                    "computed_optional_required": "optional",
+                                                    "element_type": {
+                                                        "string": {}
+                                                    },
+                                                    "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed."
+                                                }
+                                            }
+                                        ],
+                                        "description": "TargetNodeSelector defines a label selector for dynamically selecting targetNodes"
+                                    }
+                                },
+                                {
+                                    "name": "thresholds",
+                                    "single_nested": {
+                                        "computed_optional_required": "optional",
+                                        "attributes": [
+                                            {
+                                                "name": "critical",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Critical threshold in percentage",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "int64validator.Between(0, 100)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "major",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Major threshold in percentage",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "int64validator.Between(0, 100)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "minor",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Minor threshold in percentage",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "int64validator.Between(0, 100)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "warning",
+                                                "int64": {
+                                                    "computed_optional_required": "optional",
+                                                    "description": "Warning threshold in percentage",
+                                                    "validators": [
+                                                        {
+                                                            "custom": {
+                                                                "imports": [
+                                                                    {
+                                                                        "path": "github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+                                                                    }
+                                                                ],
+                                                                "schema_definition": "int64validator.Between(0, 100)"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ],
+                                        "description": "Thresholds defines the certificate validity thresholds for raising alarms"
+                                    }
+                                },
+                                {
+                                    "name": "timeout",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "default": {
+                                            "static": "5s"
+                                        },
+                                        "description": "Timeout specifies the tls timeout"
+                                    }
+                                },
+                                {
+                                    "name": "trust_bundle",
+                                    "string": {
+                                        "computed_optional_required": "optional",
+                                        "description": "TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing\ncertificate authorities to be used to verify the returned certificates."
+                                    }
+                                }
+                            ],
+                            "description": "CertificateCheckSpec defines the desired state of CertificateCheck"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "single_nested": {
+                            "computed_optional_required": "computed_optional",
+                            "attributes": [
+                                {
+                                    "name": "endpoint_statuses",
+                                    "list_nested": {
+                                        "computed_optional_required": "computed_optional",
+                                        "nested_object": {
+                                            "attributes": [
+                                                {
+                                                    "name": "address",
+                                                    "string": {
+                                                        "computed_optional_required": "required",
+                                                        "description": "Address is the address of the endpoint (service or pod)"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "error",
+                                                    "string": {
+                                                        "computed_optional_required": "computed_optional",
+                                                        "description": "Error provides any error message that occurred during the check"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "expiry_date",
+                                                    "string": {
+                                                        "computed_optional_required": "computed_optional",
+                                                        "description": "ExpiryDate is the expiration date of the certificate"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "issue_date",
+                                                    "string": {
+                                                        "computed_optional_required": "computed_optional",
+                                                        "description": "IssueDate is the date when certificate was issued"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "pod_name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed_optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "service_name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed_optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "target_node_name",
+                                                    "string": {
+                                                        "computed_optional_required": "computed_optional"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "valid",
+                                                    "bool": {
+                                                        "computed_optional_required": "required",
+                                                        "description": "Valid indicates whether the certificate is valid or not"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "description": "EndpointStatuses contains the certificate statuses for each target endpoint"
+                                    }
+                                },
+                                {
+                                    "name": "last_checked",
+                                    "string": {
+                                        "computed_optional_required": "computed_optional",
+                                        "description": "LastChecked indicates the last time the certificate was checked"
+                                    }
+                                }
+                            ],
+                            "description": "CertificateCheckStatus defines the observed state of CertificateCheck"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "name of the CertificateCheck"
+                        }
+                    },
+                    {
+                        "name": "namespace",
+                        "string": {
+                            "computed_optional_required": "computed_optional",
+                            "description": "the namespace scope in which to operate"
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "version": "0.1"
+}

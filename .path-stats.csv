@@ -1,0 +1,16 @@
+Path,Method,Schema,Model Name,Supported,Datasource,Resource
+/apps/certcheck.eda.nokia.com,GET,AppGroup,app_group,true,true,false
+/apps/certcheck.eda.nokia.com/v1alpha1,GET,ResourceList,resource_list,true,true,false
+/apps/certcheck.eda.nokia.com/v1alpha1/_ui/{pathname},GET,UIResult,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/certificatechecks,GET,com.nokia.eda.certcheck.v1alpha1.CertificateCheckList,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks,DELETE,com.nokia.eda.certcheck.v1alpha1.CertificateCheckList,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks,GET,com.nokia.eda.certcheck.v1alpha1.CertificateCheckList,certificate_check_list,true,true,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks,POST,com.nokia.eda.certcheck.v1alpha1.CertificateCheck,certificate_check,true,false,true
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/_deleted,GET,com.nokia.eda.certcheck.v1alpha1.CertificateCheck_DeletedResources,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name},DELETE,Status,certificate_check,true,false,true
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name},GET,com.nokia.eda.certcheck.v1alpha1.CertificateCheck,certificate_check,true,true,true
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name},PATCH,com.nokia.eda.certcheck.v1alpha1.CertificateCheck,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name},PUT,com.nokia.eda.certcheck.v1alpha1.CertificateCheck,certificate_check,true,false,true
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_revs,GET,ResourceHistory,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_targets,GET,IntentTargets,,false,false,false
+/apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_topology,POST,K8STopologyRequest,,false,false,false

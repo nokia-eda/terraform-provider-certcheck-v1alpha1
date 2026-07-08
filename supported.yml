@@ -1,0 +1,30 @@
+datasources:
+  - model_name: app_group
+    oas_endpoint: /apps/certcheck.eda.nokia.com
+    oas_schema: AppGroup
+  - model_name: resource_list
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1
+    oas_schema: ResourceList
+  - model_name: certificate_check_list
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheckList
+  - model_name: certificate_check
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheck
+
+resources:
+  - model_name: certificate_check
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheck
+
+qualified:
+  datasources:
+    - oas_schema: IntentTargets
+      get: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_targets
+    - oas_schema: ResourceHistory
+      get: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_revs
+    - oas_schema: UIResult
+      get: /apps/certcheck.eda.nokia.com/v1alpha1/_ui/{pathname}
+    - oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheck_DeletedResources
+      get: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/_deleted
+  resources:
