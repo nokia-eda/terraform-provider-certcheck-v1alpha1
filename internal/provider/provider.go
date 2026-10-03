@@ -264,12 +264,18 @@ func (p *certcheckProvider) DataSources(ctx context.Context) []func() datasource
 		NewAppGroupDataSource,
 		NewCertificateCheckDataSource,
 		NewCertificateCheckListDataSource,
+		NewDnsCheckDataSource,
+		NewDnsCheckListDataSource,
 		NewResourceListDataSource,
+		NewVolumeCheckDataSource,
+		NewVolumeCheckListDataSource,
 	}
 }
 
 func (p *certcheckProvider) Resources(ctx context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
 		NewCertificateCheckResource,
+		NewDnsCheckResource,
+		NewVolumeCheckResource,
 	}
 }

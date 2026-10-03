@@ -11,11 +11,29 @@ datasources:
   - model_name: certificate_check
     oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
     oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheck
+  - model_name: dns_check_list
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.DNSCheckList
+  - model_name: dns_check
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.DNSCheck
+  - model_name: volume_check_list
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.VolumeCheckList
+  - model_name: volume_check
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.VolumeCheck
 
 resources:
   - model_name: certificate_check
     oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks
     oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheck
+  - model_name: dns_check
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.DNSCheck
+  - model_name: volume_check
+    oas_endpoint: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
+    oas_schema: com.nokia.eda.certcheck.v1alpha1.VolumeCheck
 
 qualified:
   datasources:
@@ -27,4 +45,8 @@ qualified:
       get: /apps/certcheck.eda.nokia.com/v1alpha1/_ui/{pathname}
     - oas_schema: com.nokia.eda.certcheck.v1alpha1.CertificateCheck_DeletedResources
       get: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/_deleted
+    - oas_schema: com.nokia.eda.certcheck.v1alpha1.DNSCheck_DeletedResources
+      get: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/_deleted
+    - oas_schema: com.nokia.eda.certcheck.v1alpha1.VolumeCheck_DeletedResources
+      get: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/_deleted
   resources:

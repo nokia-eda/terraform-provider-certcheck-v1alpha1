@@ -7,15 +7,33 @@ intent_targets:
   - read:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_targets
       method: GET
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}/_targets
+      method: GET
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}/_targets
+      method: GET
 
 k8_s_topology_request:
   - create:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_topology
       method: POST
+  - create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}/_topology
+      method: POST
+  - create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}/_topology
+      method: POST
 
 resource_history:
   - read:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}/_revs
+      method: GET
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}/_revs
+      method: GET
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}/_revs
       method: GET
 
 resource_list:
@@ -26,6 +44,12 @@ resource_list:
 status:
   - delete:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+      method: DELETE
+  - delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: DELETE
+  - delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
       method: DELETE
 
 ui_result:
@@ -63,10 +87,70 @@ com.nokia.eda.certcheck.v1alpha1.certificate_check_deleted_resources:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/_deleted
       method: GET
 
-totalPaths: 10
-totalSchemas: 52
-usedSchemas: 10
-unusedSchemas: 42
+com.nokia.eda.certcheck.v1alpha1.dns_check:
+  - create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+      method: POST
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: GET
+  - update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: PUT
+  - update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: PATCH
+
+com.nokia.eda.certcheck.v1alpha1.dns_check_list:
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/dnschecks
+      method: GET
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+      method: GET
+  - delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+      method: DELETE
+
+com.nokia.eda.certcheck.v1alpha1.dns_check_deleted_resources:
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/_deleted
+      method: GET
+
+com.nokia.eda.certcheck.v1alpha1.volume_check:
+  - create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
+      method: POST
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+      method: GET
+  - update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+      method: PUT
+  - update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+      method: PATCH
+
+com.nokia.eda.certcheck.v1alpha1.volume_check_list:
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
+      method: GET
+  - delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
+      method: DELETE
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/volumechecks
+      method: GET
+
+com.nokia.eda.certcheck.v1alpha1.volume_check_deleted_resources:
+  - read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/_deleted
+      method: GET
+
+totalPaths: 24
+totalSchemas: 66
+usedSchemas: 16
+unusedSchemas: 50
 unusedSchemaList:
   - AppGroupVersion
   - ErrorResponse
@@ -110,3 +194,11 @@ unusedSchemaList:
   - com.nokia.eda.certcheck.v1alpha1.CertificateCheck_alarms
   - com.nokia.eda.certcheck.v1alpha1.CertificateCheck_deviations
   - com.nokia.eda.certcheck.v1alpha1.CertificateCheck_metadata
+  - com.nokia.eda.certcheck.v1alpha1.DNSCheck_DeletedResourceEntry
+  - com.nokia.eda.certcheck.v1alpha1.DNSCheck_alarms
+  - com.nokia.eda.certcheck.v1alpha1.DNSCheck_deviations
+  - com.nokia.eda.certcheck.v1alpha1.DNSCheck_metadata
+  - com.nokia.eda.certcheck.v1alpha1.VolumeCheck_DeletedResourceEntry
+  - com.nokia.eda.certcheck.v1alpha1.VolumeCheck_alarms
+  - com.nokia.eda.certcheck.v1alpha1.VolumeCheck_deviations
+  - com.nokia.eda.certcheck.v1alpha1.VolumeCheck_metadata

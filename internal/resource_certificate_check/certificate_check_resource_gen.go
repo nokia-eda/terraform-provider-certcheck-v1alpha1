@@ -128,6 +128,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 					"address": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "list of addresses to check",
 						MarkdownDescription: "list of addresses to check",
 					},
@@ -156,6 +157,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 										"values": schema.ListAttribute{
 											ElementType:         types.StringType,
 											Optional:            true,
+											Computed:            true,
 											Description:         "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.",
 											MarkdownDescription: "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.",
 										},
@@ -167,12 +169,14 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
 								MarkdownDescription: "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
 							},
 							"match_labels": schema.MapAttribute{
 								ElementType:         types.StringType,
 								Optional:            true,
+								Computed:            true,
 								Description:         "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
 								MarkdownDescription: "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
 							},
@@ -183,12 +187,14 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "PodSelector defines a selector for the target Pods to check.",
 						MarkdownDescription: "PodSelector defines a selector for the target Pods to check.",
 					},
 					"service": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "Service defines the name of the Kubernetes Service to check.",
 						MarkdownDescription: "Service defines the name of the Kubernetes Service to check.",
 					},
@@ -210,6 +216,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 										"values": schema.ListAttribute{
 											ElementType:         types.StringType,
 											Optional:            true,
+											Computed:            true,
 											Description:         "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.",
 											MarkdownDescription: "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.",
 										},
@@ -221,12 +228,14 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
 								MarkdownDescription: "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
 							},
 							"match_labels": schema.MapAttribute{
 								ElementType:         types.StringType,
 								Optional:            true,
+								Computed:            true,
 								Description:         "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
 								MarkdownDescription: "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
 							},
@@ -237,12 +246,14 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "ServiceSelector defines a label selector for dynamically selecting the service",
 						MarkdownDescription: "ServiceSelector defines a label selector for dynamically selecting the service",
 					},
 					"target_node": schema.ListAttribute{
 						ElementType:         types.StringType,
 						Optional:            true,
+						Computed:            true,
 						Description:         "list of Targetnodes to check",
 						MarkdownDescription: "list of Targetnodes to check",
 					},
@@ -264,6 +275,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 										"values": schema.ListAttribute{
 											ElementType:         types.StringType,
 											Optional:            true,
+											Computed:            true,
 											Description:         "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.",
 											MarkdownDescription: "values is an array of string values. If the operator is In or NotIn,\nthe values array must be non-empty. If the operator is Exists or DoesNotExist,\nthe values array must be empty. This array is replaced during a strategic\nmerge patch.",
 										},
@@ -275,12 +287,14 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 									},
 								},
 								Optional:            true,
+								Computed:            true,
 								Description:         "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
 								MarkdownDescription: "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
 							},
 							"match_labels": schema.MapAttribute{
 								ElementType:         types.StringType,
 								Optional:            true,
+								Computed:            true,
 								Description:         "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
 								MarkdownDescription: "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels\nmap is equivalent to an element of matchExpressions, whose key field is \"key\", the\noperator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
 							},
@@ -291,6 +305,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "TargetNodeSelector defines a label selector for dynamically selecting targetNodes",
 						MarkdownDescription: "TargetNodeSelector defines a label selector for dynamically selecting targetNodes",
 					},
@@ -298,6 +313,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 						Attributes: map[string]schema.Attribute{
 							"critical": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Critical threshold in percentage",
 								MarkdownDescription: "Critical threshold in percentage",
 								Validators: []validator.Int64{
@@ -306,6 +322,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 							"major": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Major threshold in percentage",
 								MarkdownDescription: "Major threshold in percentage",
 								Validators: []validator.Int64{
@@ -314,6 +331,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 							"minor": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Minor threshold in percentage",
 								MarkdownDescription: "Minor threshold in percentage",
 								Validators: []validator.Int64{
@@ -322,6 +340,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 							"warning": schema.Int64Attribute{
 								Optional:            true,
+								Computed:            true,
 								Description:         "Warning threshold in percentage",
 								MarkdownDescription: "Warning threshold in percentage",
 								Validators: []validator.Int64{
@@ -335,6 +354,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 						Optional:            true,
+						Computed:            true,
 						Description:         "Thresholds defines the certificate validity thresholds for raising alarms",
 						MarkdownDescription: "Thresholds defines the certificate validity thresholds for raising alarms",
 					},
@@ -347,6 +367,7 @@ func CertificateCheckResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"trust_bundle": schema.StringAttribute{
 						Optional:            true,
+						Computed:            true,
 						Description:         "TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing\ncertificate authorities to be used to verify the returned certificates.",
 						MarkdownDescription: "TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing\ncertificate authorities to be used to verify the returned certificates.",
 					},

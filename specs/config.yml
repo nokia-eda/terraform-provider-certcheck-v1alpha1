@@ -17,9 +17,29 @@ data_sources:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks
       method: GET
 
+  dns_check:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: GET
+
+  dns_check_list:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+      method: GET
+
   resource_list:
     read:
       path: /apps/certcheck.eda.nokia.com/v1alpha1
+      method: GET
+
+  volume_check:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+      method: GET
+
+  volume_check_list:
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
       method: GET
 
 resources:
@@ -35,4 +55,32 @@ resources:
       method: PUT
     delete:
       path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/certificatechecks/{name}
+      method: DELETE
+
+  dns_check:
+    create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks
+      method: POST
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: GET
+    update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: PUT
+    delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/dnschecks/{name}
+      method: DELETE
+
+  volume_check:
+    create:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks
+      method: POST
+    read:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+      method: GET
+    update:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
+      method: PUT
+    delete:
+      path: /apps/certcheck.eda.nokia.com/v1alpha1/namespaces/{namespace}/volumechecks/{name}
       method: DELETE

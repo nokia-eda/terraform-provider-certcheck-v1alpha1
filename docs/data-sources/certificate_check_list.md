@@ -35,10 +35,6 @@ description: |-
 <a id="nestedatt--items"></a>
 ### Nested Schema for `items`
 
-Optional:
-
-- `spec` (Attributes) CertificateCheckSpec defines the desired state of CertificateCheck (see [below for nested schema](#nestedatt--items--spec))
-
 Read-Only:
 
 - `alarms` (Attributes) (see [below for nested schema](#nestedatt--items--alarms))
@@ -46,111 +42,8 @@ Read-Only:
 - `deviations` (Attributes) (see [below for nested schema](#nestedatt--items--deviations))
 - `kind` (String)
 - `metadata` (Attributes) (see [below for nested schema](#nestedatt--items--metadata))
+- `spec` (Attributes) CertificateCheckSpec defines the desired state of CertificateCheck (see [below for nested schema](#nestedatt--items--spec))
 - `status` (Attributes) CertificateCheckStatus defines the observed state of CertificateCheck (see [below for nested schema](#nestedatt--items--status))
-
-<a id="nestedatt--items--spec"></a>
-### Nested Schema for `items.spec`
-
-Optional:
-
-- `address` (List of String) list of addresses to check
-- `interval` (String) Interval specifies the check interval
-- `pod_selector` (Attributes) PodSelector defines a selector for the target Pods to check. (see [below for nested schema](#nestedatt--items--spec--pod_selector))
-- `service` (List of String) Service defines the name of the Kubernetes Service to check.
-- `service_selector` (Attributes) ServiceSelector defines a label selector for dynamically selecting the service (see [below for nested schema](#nestedatt--items--spec--service_selector))
-- `target_node` (List of String) list of Targetnodes to check
-- `target_node_selector` (Attributes) TargetNodeSelector defines a label selector for dynamically selecting targetNodes (see [below for nested schema](#nestedatt--items--spec--target_node_selector))
-- `thresholds` (Attributes) Thresholds defines the certificate validity thresholds for raising alarms (see [below for nested schema](#nestedatt--items--spec--thresholds))
-- `timeout` (String) Timeout specifies the tls timeout
-- `trust_bundle` (String) TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing
-certificate authorities to be used to verify the returned certificates.
-
-<a id="nestedatt--items--spec--pod_selector"></a>
-### Nested Schema for `items.spec.pod_selector`
-
-Optional:
-
-- `match_expressions` (Attributes List) matchExpressions is a list of label selector requirements. The requirements are ANDed. (see [below for nested schema](#nestedatt--items--spec--pod_selector--match_expressions))
-- `match_labels` (Map of String) matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
-map is equivalent to an element of matchExpressions, whose key field is "key", the
-operator is "In", and the values array contains only "value". The requirements are ANDed.
-
-<a id="nestedatt--items--spec--pod_selector--match_expressions"></a>
-### Nested Schema for `items.spec.pod_selector.match_expressions`
-
-Optional:
-
-- `key` (String) key is the label key that the selector applies to.
-- `operator` (String) operator represents a key's relationship to a set of values.
-Valid operators are In, NotIn, Exists and DoesNotExist.
-- `values` (List of String) values is an array of string values. If the operator is In or NotIn,
-the values array must be non-empty. If the operator is Exists or DoesNotExist,
-the values array must be empty. This array is replaced during a strategic
-merge patch.
-
-
-
-<a id="nestedatt--items--spec--service_selector"></a>
-### Nested Schema for `items.spec.service_selector`
-
-Optional:
-
-- `match_expressions` (Attributes List) matchExpressions is a list of label selector requirements. The requirements are ANDed. (see [below for nested schema](#nestedatt--items--spec--service_selector--match_expressions))
-- `match_labels` (Map of String) matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
-map is equivalent to an element of matchExpressions, whose key field is "key", the
-operator is "In", and the values array contains only "value". The requirements are ANDed.
-
-<a id="nestedatt--items--spec--service_selector--match_expressions"></a>
-### Nested Schema for `items.spec.service_selector.match_expressions`
-
-Optional:
-
-- `key` (String) key is the label key that the selector applies to.
-- `operator` (String) operator represents a key's relationship to a set of values.
-Valid operators are In, NotIn, Exists and DoesNotExist.
-- `values` (List of String) values is an array of string values. If the operator is In or NotIn,
-the values array must be non-empty. If the operator is Exists or DoesNotExist,
-the values array must be empty. This array is replaced during a strategic
-merge patch.
-
-
-
-<a id="nestedatt--items--spec--target_node_selector"></a>
-### Nested Schema for `items.spec.target_node_selector`
-
-Optional:
-
-- `match_expressions` (Attributes List) matchExpressions is a list of label selector requirements. The requirements are ANDed. (see [below for nested schema](#nestedatt--items--spec--target_node_selector--match_expressions))
-- `match_labels` (Map of String) matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
-map is equivalent to an element of matchExpressions, whose key field is "key", the
-operator is "In", and the values array contains only "value". The requirements are ANDed.
-
-<a id="nestedatt--items--spec--target_node_selector--match_expressions"></a>
-### Nested Schema for `items.spec.target_node_selector.match_expressions`
-
-Optional:
-
-- `key` (String) key is the label key that the selector applies to.
-- `operator` (String) operator represents a key's relationship to a set of values.
-Valid operators are In, NotIn, Exists and DoesNotExist.
-- `values` (List of String) values is an array of string values. If the operator is In or NotIn,
-the values array must be non-empty. If the operator is Exists or DoesNotExist,
-the values array must be empty. This array is replaced during a strategic
-merge patch.
-
-
-
-<a id="nestedatt--items--spec--thresholds"></a>
-### Nested Schema for `items.spec.thresholds`
-
-Optional:
-
-- `critical` (Number) Critical threshold in percentage
-- `major` (Number) Major threshold in percentage
-- `minor` (Number) Minor threshold in percentage
-- `warning` (Number) Warning threshold in percentage
-
-
 
 <a id="nestedatt--items--alarms"></a>
 ### Nested Schema for `items.alarms`
@@ -180,6 +73,110 @@ Read-Only:
 - `labels` (Map of String)
 - `name` (String)
 - `namespace` (String)
+
+
+<a id="nestedatt--items--spec"></a>
+### Nested Schema for `items.spec`
+
+Read-Only:
+
+- `address` (List of String) list of addresses to check
+- `interval` (String) Interval specifies the check interval
+- `pod_selector` (Attributes) PodSelector defines a selector for the target Pods to check. (see [below for nested schema](#nestedatt--items--spec--pod_selector))
+- `service` (List of String) Service defines the name of the Kubernetes Service to check.
+- `service_selector` (Attributes) ServiceSelector defines a label selector for dynamically selecting the service (see [below for nested schema](#nestedatt--items--spec--service_selector))
+- `target_node` (List of String) list of Targetnodes to check
+- `target_node_selector` (Attributes) TargetNodeSelector defines a label selector for dynamically selecting targetNodes (see [below for nested schema](#nestedatt--items--spec--target_node_selector))
+- `thresholds` (Attributes) Thresholds defines the certificate validity thresholds for raising alarms (see [below for nested schema](#nestedatt--items--spec--thresholds))
+- `timeout` (String) Timeout specifies the tls timeout
+- `trust_bundle` (String) TrustBundle is a ConfigMap with a `trust-bundle.pem` key containing
+certificate authorities to be used to verify the returned certificates.
+
+<a id="nestedatt--items--spec--pod_selector"></a>
+### Nested Schema for `items.spec.pod_selector`
+
+Read-Only:
+
+- `match_expressions` (Attributes List) matchExpressions is a list of label selector requirements. The requirements are ANDed. (see [below for nested schema](#nestedatt--items--spec--pod_selector--match_expressions))
+- `match_labels` (Map of String) matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+map is equivalent to an element of matchExpressions, whose key field is "key", the
+operator is "In", and the values array contains only "value". The requirements are ANDed.
+
+<a id="nestedatt--items--spec--pod_selector--match_expressions"></a>
+### Nested Schema for `items.spec.pod_selector.match_expressions`
+
+Read-Only:
+
+- `key` (String) key is the label key that the selector applies to.
+- `operator` (String) operator represents a key's relationship to a set of values.
+Valid operators are In, NotIn, Exists and DoesNotExist.
+- `values` (List of String) values is an array of string values. If the operator is In or NotIn,
+the values array must be non-empty. If the operator is Exists or DoesNotExist,
+the values array must be empty. This array is replaced during a strategic
+merge patch.
+
+
+
+<a id="nestedatt--items--spec--service_selector"></a>
+### Nested Schema for `items.spec.service_selector`
+
+Read-Only:
+
+- `match_expressions` (Attributes List) matchExpressions is a list of label selector requirements. The requirements are ANDed. (see [below for nested schema](#nestedatt--items--spec--service_selector--match_expressions))
+- `match_labels` (Map of String) matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+map is equivalent to an element of matchExpressions, whose key field is "key", the
+operator is "In", and the values array contains only "value". The requirements are ANDed.
+
+<a id="nestedatt--items--spec--service_selector--match_expressions"></a>
+### Nested Schema for `items.spec.service_selector.match_expressions`
+
+Read-Only:
+
+- `key` (String) key is the label key that the selector applies to.
+- `operator` (String) operator represents a key's relationship to a set of values.
+Valid operators are In, NotIn, Exists and DoesNotExist.
+- `values` (List of String) values is an array of string values. If the operator is In or NotIn,
+the values array must be non-empty. If the operator is Exists or DoesNotExist,
+the values array must be empty. This array is replaced during a strategic
+merge patch.
+
+
+
+<a id="nestedatt--items--spec--target_node_selector"></a>
+### Nested Schema for `items.spec.target_node_selector`
+
+Read-Only:
+
+- `match_expressions` (Attributes List) matchExpressions is a list of label selector requirements. The requirements are ANDed. (see [below for nested schema](#nestedatt--items--spec--target_node_selector--match_expressions))
+- `match_labels` (Map of String) matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+map is equivalent to an element of matchExpressions, whose key field is "key", the
+operator is "In", and the values array contains only "value". The requirements are ANDed.
+
+<a id="nestedatt--items--spec--target_node_selector--match_expressions"></a>
+### Nested Schema for `items.spec.target_node_selector.match_expressions`
+
+Read-Only:
+
+- `key` (String) key is the label key that the selector applies to.
+- `operator` (String) operator represents a key's relationship to a set of values.
+Valid operators are In, NotIn, Exists and DoesNotExist.
+- `values` (List of String) values is an array of string values. If the operator is In or NotIn,
+the values array must be non-empty. If the operator is Exists or DoesNotExist,
+the values array must be empty. This array is replaced during a strategic
+merge patch.
+
+
+
+<a id="nestedatt--items--spec--thresholds"></a>
+### Nested Schema for `items.spec.thresholds`
+
+Read-Only:
+
+- `critical` (Number) Critical threshold in percentage
+- `major` (Number) Major threshold in percentage
+- `minor` (Number) Minor threshold in percentage
+- `warning` (Number) Warning threshold in percentage
+
 
 
 <a id="nestedatt--items--status"></a>
